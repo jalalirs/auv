@@ -320,3 +320,48 @@ def test_a_reef_flat_draws_from_the_flat_whatever_its_depth():
     assert np.allclose(caps, bands[0][2])
     slope = zonation.zone_bands(np.full(3, "Reef Slope", dtype=object))
     assert (slope == -1).all()
+
+
+# ── a Red Sea lagoon ─────────────────────────────────────────────────────────
+# The fore-reef curve peaks at 0.84 with rock under it; the Al Wajh lagoon's
+# transects average 58% of the hard ground (39 to 82%), Atta et al. 2019.
+
+def test_a_lagoon_peaks_at_the_measured_mean_and_has_no_bump():
+    rules = zonation.cover_rules("red-sea-lagoon")
+    depth = np.arange(0.0, 6.01, 0.25)
+    ceiling = np.interp(depth, rules["depthM"], rules["cover"])
+    assert (np.diff(ceiling) >= 0).all(), "a lagoon rises to its peak"
+    assert max(rules["cover"]) == 0.60
+    assert rules["standTop"] <= 0.82
+    tail = np.interp([150.0, 550.0], rules["depthM"], rules["cover"])
+    assert (tail == 0.0).all()
+    # And every other reef keeps what it was built with.
+    assert zonation.cover_rules("red-sea") is zonation.COVER_RULES[None]
+    assert zonation.cover_rules(None)["cover"] is zonation.COVER
+
+
+def test_a_lagoon_stand_is_never_near_total():
+    """The patchiness pushed fore-reef stands to 0.94; a lagoon stops at its
+    best measured site."""
+    height = np.full((160, 160), -7.0)
+    known = np.ones(height.shape)
+    ground = zonation.describe(height, 800.0, known=known, assemblage="red-sea-lagoon")
+    want = zonation.cover(ground, np.random.default_rng(3))
+    assert want.max() <= 0.82
+    assert 0.50 < want.mean() < 0.62, want.mean()
+    benthic = np.full(height.shape, "Coral/Algae", dtype=object)
+    atlas, _ = zonation.atlas_cover(ground, benthic, np.random.default_rng(3))
+    assert 0.28 < atlas.mean() < 0.38, atlas.mean()
+
+
+def test_a_lagoon_is_porites_and_not_pocillopora():
+    """Atta 2019, Table 5: Porites 34% of hard coral, Merulinidae 16%,
+    Montipora 9%, Pocillopora under one. Shares of the hard coral drawn."""
+    mix = dict(zonation.bands_for("red-sea-lagoon")[1][1])
+    hard = sum(mix[k] for k in ("massive", "branching", "brain", "table", "encrusting"))
+    assert abs(mix["massive"] / hard - 0.34) < 0.03
+    assert abs(mix["brain"] / hard - 0.16) < 0.03
+    assert abs((mix["branching"] + mix["table"]) / hard - 0.36) < 0.03
+    assert "fan" not in mix
+    # Al Fahal's own mix is not touched.
+    assert dict(zonation.bands_for("red-sea")[1][1])["branching"] == 0.22

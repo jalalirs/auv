@@ -268,8 +268,11 @@ def main() -> int:
                             "coral is grown, because a density with no source "
                             "is a number somebody will cite as a measurement")
     parse.add_argument("--assemblage",
-                       help="which reef this is: caribbean, red-sea, hawaii "
-                            "or deep. The shapes are the same everywhere and "
+                       help="which reef this is: caribbean, red-sea, "
+                            "red-sea-lagoon, hawaii or deep. red-sea-lagoon "
+                            "also has its own cover curve, Atlas densities "
+                            "and stand top, from the Al Wajh lagoon "
+                            "transects (Atta et al. 2019). The shapes are the same everywhere and "
                             "the mix is not — a gorgonian sea fan is a "
                             "Caribbean signature, the Red Sea has Acropora "
                             "tables instead, and Hawaii has neither: no "

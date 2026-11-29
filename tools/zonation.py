@@ -54,6 +54,69 @@ DEPTH_M = (0.0, 1.0, 2.5, 4.0, 8.0, 14.0, 20.0, 25.0, 30.0, 36.0, 60.0,
 COVER = (0.10, 0.42, 0.34, 0.76, 0.84, 0.74, 0.56, 0.42, 0.26, 0.15, 0.04,
          0.01, 0.0)
 
+# A Red Sea lagoon is not a fore reef, and has its own curve.
+#
+# The curve above peaks at 0.76 to 0.84 between four and fourteen metres. In
+# the Al Wajh lagoon, where Red Sea Global's reefs are, that is the *best*
+# measured site and not the typical one. Atta, Coker, Sinclair-Taylor,
+# DiBattista, Kattan, Monroe and Berumen, "Conspicuous and cryptic reef fishes
+# from a unique and economically important region in the northern Red Sea",
+# PLoS ONE 14(10):e0223365, 2019, doi 10.1371/journal.pone.0223365, ran three
+# 25 m point-intercept transects at each of eight lagoon sites, 2.5 to 9 m, in
+# early 2016 (their Table 5). Hard coral was 39.5% of the benthos (22 to 57%)
+# with 31.8% sand under it, which is 58% (39 to 82%) of the ground that is not
+# sand — the number comparable to this table, which is cover with rock under
+# it. So the old peak is 1.4 times the lagoon's mean. Bruckner and Dempsey,
+# "The status, threats, and resilience of reef-building corals of the Saudi
+# Arabian Red Sea", in The Red Sea (Springer 2015) pp. 471-486, doi
+# 10.1007/978-3-662-45201-1_27, have Al Wajh at "up to 80%" live cover at 2 to
+# 10 m on Porites frameworks: a maximum, and where the old peak came from.
+#
+# And no bump at a metre. The old curve has 0.42 at 1 m over 0.34 at 2.5 m,
+# for a crest scoured at 2.5 m. A lagoon's patch-reef tops are sheltered, its
+# island shores at 0.5 to 1.5 m are sand, hardground and rubble with sparse
+# seagrass (Chalastani et al., Front. Mar. Sci. 7:168, 2020, doi
+# 10.3389/fmars.2020.00168), and the shallowest of Atta's sites, 2.5 m, had the
+# least coral (22%, 39% on hard ground). So it rises to a peak at six to eight
+# metres and comes down.
+#
+#   0 m    0.05   intertidal, exposed at low tide; the shores are not coral
+#   1 m    0.15   patch-reef tops only                      (Chalastani 2020)
+#   2.5 m  0.40   Umm Urumah west, 2.5 m: 39% on hard ground    (Atta 2019)
+#   4 m    0.55   the 3.6 to 4.8 m sites: 35 to 57% of transect (Atta 2019)
+#   6 m    0.60   the 5.6 to 5.7 m sites: 45 to 75% on hard ground
+#                 (Atta 2019); 30 to 70% live cover at 0.5 to 10 m on the
+#                 lagoon's eastern reefs                     (Chalastani 2020)
+#   8 m    0.60   Sea Moth Grotto, 8.8 m: 40% on hard ground    (Atta 2019)
+#   10 m   0.55   above the Saudi mean at about 10 m, 17.5% of transect over
+#                 59 reefs (Gonzalez et al., Sci. Rep. 14:24229, 2024, doi
+#                 10.1038/s41598-024-74956-7), which is a regional floor
+#   14 m   0.42   cover "fell rapidly with depth"     (Bruckner & Dempsey 2015)
+#                 and the lagoon is more turbid than an open reef
+#   20 m   0.28   patch-reef flanks meeting the sand floor
+#   25 m   0.18
+#   30 m   0.10   the lagoon floor, about 30 m, mostly sediment (Atta 2019)
+#   36 m   0.06   below the floor; only outside the lagoon
+#   60 m and on   the old taper to nought at 150 m, kept
+#
+# Measured from 2.5 to 9 m, at eight sites, before the 2023 and 2024
+# bleaching; chosen above and below that. All of it is per-site judgement
+# written up in docs/plan/rsg-cameras/science/reef.md, section 7.
+LAGOON_DEPTH_M = (0.0, 1.0, 2.5, 4.0, 6.0, 8.0, 10.0, 14.0, 20.0, 25.0, 30.0,
+                  36.0, 60.0, 100.0, 150.0)
+LAGOON_COVER = (0.05, 0.15, 0.40, 0.55, 0.60, 0.60, 0.55, 0.42, 0.28, 0.18,
+                0.10, 0.06, 0.02, 0.005, 0.0)
+
+# The most a stand may carry once the patchiness has lifted it.
+#
+# The patchiness multiplies the ceiling by up to about twice, so at 0.94 a
+# reef's better stands were all pinned at near-total cover, which no lagoon
+# transect shows. In the lagoon the best measured site was Tane's Delight at
+# 82% of its hard ground (Atta 2019, Table 5), so a stand can be as good as
+# that and no better. Elsewhere it stays where it was.
+STAND_TOP = 0.94
+LAGOON_STAND_TOP = 0.82
+
 # How much of open sand is rock anyway.
 #
 # Not nought, because a sand flat does carry the odd head — a lump of rubble
@@ -225,6 +288,60 @@ ASSEMBLAGES["hawaii"] = (
 )
 
 
+# And a Red Sea lagoon, which is not Al Fahal.
+#
+# The `red-sea` mix is Al Fahal's, where Pocillopora is 22.8% of the coral. In
+# the Al Wajh lagoon it is under one per cent. Atta 2019's Table 5 (the
+# lagoon transects the cover curve above is read from) gives the genera as
+# shares of hard-coral cover: Porites 34%, Acropora 21%, Merulinidae 16%,
+# Stylophora 14%, Montipora 9%, Agariciidae 2%, Galaxea 2%, Millepora 1%,
+# Pocillopora 0.8% — four families are 95% of it. Soft coral is 5.0% of the
+# benthos against 39.5% hard, so about a ninth of coral and soft coral
+# together, and sponge 3.3%. Riegl, Bruckner, Rowlands, Purkis and Renaud
+# (PLoS ONE 7(5):e38396, 2012, doi 10.1371/journal.pone.0038396) have Porites
+# dominating lagoons and sheltered sides above twelve metres, and no fans.
+#
+# Into the shapes this platform draws, as shares of the hard coral at 2 to 10 m:
+#
+#   massive     0.30 of 0.87 = 34%   Porites
+#   branching   0.22         = 25%   Stylophora 14, branching Acropora about
+#                                    10, Pocillopora under 1 — the palette
+#                                    draws all three as one shape
+#   brain       0.15         = 17%   Merulinidae 16 and Galaxea
+#   table       0.10         = 11%   the rest of the Acropora
+#   encrusting  0.10         = 11%   Montipora 9, Agariciidae 2, Millepora 1
+#
+# with plume 0.08 for the soft corals and sponge 0.05. That mix is derived; the
+# bands above and below it are chosen. Shallower is the scoured top of a patch
+# reef, with Porites microatolls. Deeper follows the Gulf of Aqaba's colonies,
+# 48% massive and 13% branching at 30 m and plates and crusts by 60 m (Kramer,
+# Tamir, Eyal and Loya, Front. Mar. Sci. 7:615, 2020, doi
+# 10.3389/fmars.2020.00615), which counts colonies rather than cover.
+ASSEMBLAGES["red-sea-lagoon"] = (
+    (2.0, {"massive": 0.30, "encrusting": 0.20, "rubble": 0.18,
+           "branching": 0.14, "brain": 0.08, "plume": 0.06,
+           "sponge": 0.04}, 0.55),
+    # Patch-reef sides, and the band a lagoon's Atlas zones draw from.
+    (4.5, {"massive": 0.30, "branching": 0.22, "brain": 0.15, "table": 0.10,
+           "encrusting": 0.10, "plume": 0.08, "sponge": 0.05}, 1.70),
+    # Porites frameworks, one to four metre colonies (Bruckner & Dempsey 2015).
+    (10.0, {"massive": 0.30, "branching": 0.22, "brain": 0.15, "table": 0.10,
+            "encrusting": 0.10, "plume": 0.08, "sponge": 0.05}, 2.30),
+    (18.0, {"massive": 0.32, "encrusting": 0.16, "brain": 0.14,
+            "branching": 0.10, "table": 0.10, "plume": 0.10,
+            "sponge": 0.08}, 2.00),
+    (26.0, {"massive": 0.30, "encrusting": 0.22, "sponge": 0.14,
+            "plume": 0.12, "brain": 0.10, "branching": 0.06,
+            "table": 0.06}, 1.80),
+    (999.0, {"encrusting": 0.34, "sponge": 0.22, "massive": 0.18,
+             "plume": 0.12, "table": 0.08, "brain": 0.06}, 1.50),
+)
+
+# The colony library a reef plants from, where it is not its own name: a
+# lagoon in the Red Sea plants Red Sea colonies.
+LIBRARY_OF = {"red-sea-lagoon": "red-sea"}
+
+
 # And the deep, which is not a reef and must not be drawn as one.
 #
 # Five hundred metres down there is no light, so there is no zooxanthellate
@@ -324,6 +441,38 @@ ATLAS_DENSITY = {
     "Sand": SAND_IS_STILL,
 }
 
+# And in a Red Sea lagoon, less.
+#
+# "Coral/Algae" is hard ground carrying more than one per cent coral *or*
+# algae (Lyons et al., "New global area estimates for coral reefs from
+# high-resolution mapping", Cell Rep. Sustain. 1:100015, 2024, doi
+# 10.1016/j.crsus.2024.100015) — the satellite cannot tell the two apart, so a
+# Coral/Algae square can be mostly turf. Atta 2019's 39.5% transect mean is
+# close to 0.45, but those transects were laid on reef; a Coral/Algae polygon
+# in the lagoon also takes in algal hardground (54 km² of it in RSG's habitat
+# map) and "sparse coral assemblage", which is twice the area of the dense
+# (171 against 84 km², Chalastani 2020). Rock is bare hard ground, so a tenth.
+# Chosen, from docs/plan/rsg-cameras/science/reef.md section 5.
+LAGOON_ATLAS_DENSITY = {**ATLAS_DENSITY, "Coral/Algae": 0.35, "Rock": 0.10}
+
+
+# Which reef keeps which cover rules: the curve by depth, the Atlas's density
+# by class, and the most a stand may reach. A reef not named here keeps the
+# fore-reef rules every place was built with.
+COVER_RULES = {
+    None: {"depthM": DEPTH_M, "cover": COVER, "atlasDensity": ATLAS_DENSITY,
+           "standTop": STAND_TOP},
+    "red-sea-lagoon": {"depthM": LAGOON_DEPTH_M, "cover": LAGOON_COVER,
+                       "atlasDensity": LAGOON_ATLAS_DENSITY,
+                       "standTop": LAGOON_STAND_TOP},
+}
+
+
+def cover_rules(assemblage: str | None = None) -> dict:
+    """The cover rules for a named reef, or the fore-reef ones."""
+    return COVER_RULES.get(None if assemblage is None else str(assemblage).lower(),
+                           COVER_RULES[None])
+
 # Which part of the reef picks the mix, where the Atlas says which part this is.
 #
 # The bands below each assemblage are by depth, and depth alone puts a reef
@@ -378,7 +527,8 @@ def atlas_cover(ground: dict, benthic, rng, patchiness: float = 1.0):
     nothing). Returns the cover wanted, and which cells the Atlas decided;
     the rest carry coral only as far as they slope like a reef edge."""
     benthic = np.asarray(benthic)
-    density = np.array([ATLAS_DENSITY.get(str(b), np.nan) if b else np.nan
+    rules = ground.get("rules", COVER_RULES[None])
+    density = np.array([rules["atlasDensity"].get(str(b), np.nan) if b else np.nan
                         for b in benthic.ravel()]).reshape(benthic.shape)
     mapped = np.isfinite(density)
     # One field of clearings for both, so an Atlas patch is a set of stands
@@ -390,9 +540,10 @@ def atlas_cover(ground: dict, benthic, rng, patchiness: float = 1.0):
     # Fahal's deep plain, level to a degree, a fifth of the coral a slope gets
     # and so more colonies a square kilometre than the mapped reef.
     edge = np.clip((ground["slope"] - 3.0) / 9.0, SAND_IS_STILL, 1.0)
-    unmapped = np.clip(ground["ceiling"] * edge * ground["standing"] * patch, 0.0, 0.94)
-    light = ground["ceiling"] / max(COVER)
-    from_atlas = np.clip(np.nan_to_num(density) * light * ground["standing"] * patch, 0.0, 0.94)
+    top = rules["standTop"]
+    unmapped = np.clip(ground["ceiling"] * edge * ground["standing"] * patch, 0.0, top)
+    light = ground["ceiling"] / max(rules["cover"])
+    from_atlas = np.clip(np.nan_to_num(density) * light * ground["standing"] * patch, 0.0, top)
     return np.where(mapped, from_atlas, unmapped), mapped
 
 
@@ -435,7 +586,8 @@ def _blur(field, metres: float, step: float):
     return field
 
 
-def describe(height, across: float, picture=None, known=None) -> dict:
+def describe(height, across: float, picture=None, known=None,
+             assemblage: str | None = None) -> dict:
     """Read a seabed and say what kind of ground each square metre of it is.
 
     `picture` is the place photographed from above, when there is one, as rows
@@ -533,14 +685,16 @@ def describe(height, across: float, picture=None, known=None) -> dict:
             # the shape still knows that ground standing proud is swept.
             hard = np.clip(0.67 * seen + 0.33 * hard, 0.02, 1.0)
 
-    ceiling = np.interp(depth, DEPTH_M, COVER)
+    # Which reef this is decides the curve: a lagoon has its own.
+    rules = cover_rules(assemblage)
+    ceiling = np.interp(depth, rules["depthM"], rules["cover"])
 
     # A wall sheds everything that lands on it.
     standing = np.clip(1.0 - (slope - 45.0) / 25.0, 0.12, 1.0)
 
     return {"depth": depth, "slope": slope, "stands": stands,
             "hard": hard, "ceiling": ceiling, "standing": standing,
-            "step": step}
+            "step": step, "rules": rules}
 
 
 def _hard_from_picture(picture, shape):
@@ -651,7 +805,8 @@ def cover(ground: dict, rng, patchiness: float = 1.0):
     stands with clearings between them and never as an even lawn.
     """
     wanted = ground["ceiling"] * ground["hard"] * ground["standing"]
-    return np.clip(wanted * _patch(ground, rng, patchiness), 0.0, 0.94)
+    top = ground.get("rules", COVER_RULES[None])["standTop"]
+    return np.clip(wanted * _patch(ground, rng, patchiness), 0.0, top)
 
 
 def _patch(ground: dict, rng, patchiness: float = 1.0):

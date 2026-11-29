@@ -72,7 +72,8 @@ def plant(where: pathlib.Path, height, across: float, seed: int,
     # not: make-site read the composition's hardness and this inferred its
     # own, so Red Sea's coral was planted on a sand terrace the very same
     # pipeline had drawn as sand a hundred lines earlier.
-    ground = zonation.describe(height, across, picture=picture, known=hard)
+    ground = zonation.describe(height, across, picture=picture, known=hard,
+                                assemblage=assemblage)
     zone = None
     if atlas is not None:
         for key in ("benthic", "geomorphic"):
@@ -557,10 +558,11 @@ def plant(where: pathlib.Path, height, across: float, seed: int,
                 "from": "the Allen Coral Atlas where it mapped this seabed, the inference "
                         "from depth and ground where it did not",
                 "atlasMappedShare": round(float(atlas_mapped.mean()), 4),
-                "densityByClass": zonation.ATLAS_DENSITY,
+                "densityByClass": ground["rules"]["atlasDensity"],
                 "bandByZone": zonation.ATLAS_ZONE_BAND,
-                "densitiesAre": "chosen, the same for every place; shaped by depth "
-                                "through the cover curve's share of its peak",
+                "densitiesAre": "chosen, the same for every place of one kind of "
+                                "reef (a Red Sea lagoon has its own); shaped by "
+                                "depth through the cover curve's share of its peak",
             } if atlas is not None else {
                 "from": "the inference from depth, light and ground, everywhere"}),
             "points": int(sum(len(p) for p, _ in prototypes)),
@@ -996,7 +998,8 @@ def _library(assemblage):
     import os
 
     root = pathlib.Path(os.environ.get("IOCEAN_CORAL_LIBRARY", pathlib.Path.home() / "iocean" / "coral-library"))
-    folder = root.expanduser() / str(assemblage or "caribbean").lower()
+    name = str(assemblage or "caribbean").lower()
+    folder = root.expanduser() / zonation.LIBRARY_OF.get(name, name)
     said = folder / "library.json"
     return (json.loads(said.read_text()) if said.is_file() else None), folder
 
